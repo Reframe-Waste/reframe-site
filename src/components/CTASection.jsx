@@ -242,16 +242,6 @@ export default function CTASection() {
               {error}
             </p>
           )}
-
-          <p style={{
-            fontFamily: 'var(--font-ui)',
-            fontSize: 'var(--text-xs)',
-            textTransform: 'uppercase',
-            color: 'var(--gray-700)',
-            marginTop: 'var(--space-2)',
-          }}>
-            We respond within one business day. No commitment required.
-          </p>
         </div>
       </div>
 
