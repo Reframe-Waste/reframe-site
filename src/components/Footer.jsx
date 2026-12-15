@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LightLogo } from './BrandLogo.jsx';
+import { SHOW_FULL_SITE } from '../siteMode.js';
 
 const COLS = [
   {
@@ -21,6 +22,11 @@ const COLS = [
     ],
   },
 ];
+
+// On the short homepage, drop links to sections that aren't on the page.
+const VISIBLE_COLS = SHOW_FULL_SITE
+  ? COLS
+  : COLS.map((col) => ({ ...col, links: col.links.filter((l) => l.href || l.id === 'demo') }));
 
 export default function Footer() {
   const footerRef = useRef();
@@ -91,7 +97,7 @@ export default function Footer() {
           marginBottom: 'var(--space-6)',
           maxWidth: 480,
         }}>
-          {COLS.map((col) => (
+          {VISIBLE_COLS.map((col) => (
             <div key={col.head} className="footer-col">
               <div style={{
                 fontFamily: 'var(--font-mono)',

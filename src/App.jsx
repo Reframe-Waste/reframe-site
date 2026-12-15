@@ -10,6 +10,7 @@ import WhoItsFor from './components/WhoItsFor.jsx';
 import FAQ from './components/FAQ.jsx';
 import CTASection from './components/CTASection.jsx';
 import Footer from './components/Footer.jsx';
+import { SHOW_FULL_SITE } from './siteMode.js';
 
 const ALL_SECTIONS = ['hero', 'the-problem', 'where-we-are', 'product', 'how-it-works', 'who-its-for', 'faq', 'demo'];
 
@@ -53,13 +54,17 @@ export default function App() {
       <Navigation onNav={scrollTo} activeSection={activeSection} />
       <main>
         <Hero onNav={scrollTo} />
-        <SocialProof />
-        <TheProblem />
-        <WhereWeAre />
-        <OurProduct />
-        <HowItWorks onNav={scrollTo} />
-        <WhoItsFor />
-        <FAQ />
+        {SHOW_FULL_SITE && (
+          <>
+            <SocialProof />
+            <TheProblem />
+            <WhereWeAre />
+            <OurProduct />
+            <HowItWorks onNav={scrollTo} />
+            <WhoItsFor />
+            <FAQ />
+          </>
+        )}
         <CTASection />
       </main>
       <Footer />

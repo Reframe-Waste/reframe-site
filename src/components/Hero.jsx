@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
+import { SHOW_FULL_SITE } from '../siteMode.js';
 
 export default function Hero({ onNav }) {
   const containerRef = useRef();
@@ -19,9 +20,11 @@ export default function Hero({ onNav }) {
           duration: 1.0,
           ease: 'power4.out',
         }, 0.35)
-        .from(subRef.current, { y: 16, opacity: 0, duration: 0.8 }, 0.85)
-        .from(ctasRef.current.children, { y: 12, opacity: 0, duration: 0.6, stagger: 0.1 }, 1.0)
-        .from(visualRef.current, { opacity: 0, duration: 1.0 }, 1.2);
+        .from(subRef.current, { y: 16, opacity: 0, duration: 0.8 }, 0.85);
+      if (SHOW_FULL_SITE) {
+        tl.from(ctasRef.current.children, { y: 12, opacity: 0, duration: 0.6, stagger: 0.1 }, 1.0)
+          .from(visualRef.current, { opacity: 0, duration: 1.0 }, 1.2);
+      }
     }, containerRef);
 
     return () => ctx.revert();
@@ -78,6 +81,7 @@ export default function Hero({ onNav }) {
         Reframe mounts AI cameras on your collection trucks, identifies contamination, maps every route, and shows you which addresses need attention. No driver input. No manual audits.
       </p>
 
+      {SHOW_FULL_SITE && (<>
       <div
         ref={ctasRef}
         style={{ display: 'flex', gap: 'var(--space-2)', alignItems: 'center', justifyContent: 'center' }}
@@ -140,6 +144,7 @@ export default function Hero({ onNav }) {
           </span>
         </div>
       </div>
+      </>)}
     </section>
   );
 }

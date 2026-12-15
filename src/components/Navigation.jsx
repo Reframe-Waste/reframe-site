@@ -2,8 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { DarkLogo } from './BrandLogo.jsx';
+import { SHOW_FULL_SITE } from '../siteMode.js';
 
-const NAV_ITEMS = [
+const NAV_ITEMS = !SHOW_FULL_SITE ? [] : [
   { id: 'the-problem',  label: 'The Problem' },
   { id: 'where-we-are', label: 'Where We Are' },
   { id: 'product',      label: 'Our Product' },
