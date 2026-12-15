@@ -78,7 +78,7 @@ export default function Hero({ onNav }) {
           marginBottom: 'var(--space-5)',
         }}
       >
-        Reframe mounts AI cameras on your collection trucks, identifies contamination, maps every route, and shows you which addresses need attention. No driver input. No manual audits.
+        Reframe mounts smart cameras on your collection trucks, identifies contamination, maps every route, and shows you which addresses need attention. No driver input. No manual audits.
       </p>
 
       {SHOW_FULL_SITE && (<>
